@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wok — Chinese Kitchen by the Sea</title>
+  <meta name="description" content="The Wok — Chinese kitchen by the sea. Rotating dim sum & wok table, scroll-driven menu book, cocktail reel, pre-order builder and beachfront table reservations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,400..900&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- FLOATING TOP PILL NAVIGATION -->
+  <header class="top-nav-wrap" id="topNavWrap">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#hero" class="brand-logo" aria-label="The Wok Home">
+        <span class="brand-the">THE</span>
+        <span class="brand-wok">
+          W<span class="brand-o-flame" aria-hidden="true">
+            <svg viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 17C5 24 10.5 28 17.5 28C24.5 28 30 24 30 17H5Z" fill="#FFFFFF"/>
+              <path d="M29 14L35 6" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M16.5 16C13.5 12 14.5 7 18 3.5C18.2 7 20.5 8.5 20.5 11.5C22.5 10 23.2 7.5 22.8 5.5C25.5 8.5 25.5 13 21.5 16H16.5Z" fill="#F5B82E"/>
+              <path d="M17.5 16C16.2 13.8 16.8 11.5 18.6 9.8C18.8 11.5 20 12.4 20 14C20.8 13.2 21.1 12 20.9 11C22.2 12.6 22.1 14.8 20.2 16H17.5Z" fill="#E84C24"/>
+            </svg>
+          </span>K
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="nav-link active" data-section="hero">HOME</a></li>
+        <li><a href="#cocktails" class="nav-link" data-section="cocktails">COCKTAILS</a></li>
+        <li><a href="#menu-book" class="nav-link" data-section="menu-book">MENU</a></li>
+        <li><a href="#kitchen" class="nav-link" data-section="kitchen">KITCHEN</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-outline-pill" id="navBook3dBtn">BOOK IN 3D</button>
+        <a href="#booking" class="btn-sun-pill">
+          <span>BOOK A TABLE</span>
+          <span class="pill-arrow-circle">→</span>
+        </a>
+      </div>
+
+      <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
+
+      <div class="nav-scroll-track" aria-hidden="true">
+        <div class="nav-scroll-progress" id="navScrollProgress"></div>
+      </div>
+    </nav>
+    <div class="nav-mobile-drawer" id="navMobileDrawer">
+      <a href="#hero">HOME</a>
+      <a href="#set-table">SET YOUR TABLE</a>
+      <a href="#kitchen">KITCHEN</a>
+      <a href="#cocktails">COCKTAILS</a>
+      <a href="#menu-book">MENU</a>
+      <a href="#booking">BOOK A TABLE</a>
+      <button type="button" id="mobileBook3dBtn">BOOK IN 3D</button>
+    </div>
+  </header>
+
+  <!-- FIXED BOTTOM TICKER BAR -->
+  <div class="bottom-ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- SECTION 1: HERO — ROTATING DINNER TABLE -->
+  <section id="hero" class="hero-section">
+    <div class="hero-ambient-glow"></div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-cn" id="heroCn">镬<br/>气</span>
+          <span class="eyebrow-text">THE WOK · CHINESE KITCHEN BY<br/>THE SEA</span>
+        </div>
+
+        <div class="hero-dish-meta">
+          <span class="hero-counter" id="heroCounter">03 / 08</span>
+          <span class="meta-dash"></span>
+          <span class="hero-cat" id="heroCategory">FROM THE WOK</span>
+        </div>
+
+        <h1 class="hero-dish-title" id="heroTitle">
+          <span class="title-white">KUNG PAO</span>
+          <span class="title-yellow">PRAWNS</span>
+        </h1>
+
+        <p class="hero-dish-desc" id="heroDesc">
+          Tiger prawns tossed at full flame with dried chillies, cashews and numbing Sichuan pepper.
+        </p>
+
+        <div class="hero-price-row">
+          <span class="diet-mark non-veg" id="heroDietMark" title="Non-vegetarian"><span></span></span>
+          <span class="hero-price" id="heroPrice">₹895</span>
+          <button type="button" class="btn-view-dish" id="heroViewDishBtn">
+            VIEW THE DISH <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="hero-controls">
+          <button type="button" class="circle-arrow-btn" id="heroPrevBtn" aria-label="Previous dish">←</button>
+          <div class="hero-segments" id="heroSegments" role="tablist" aria-label="Signature dishes"></div>
+          <button type="button" class="circle-arrow-btn" id="heroNextBtn" aria-label="Next dish">→</button>
+        </div>
+
+        <div class="hero-hint">
+          <span class="hint-dot"></span>
+          <span>DRAG THE TABLE · TAP THE DISH TO SEE WHAT'S INSIDE</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-table-stage" id="heroTableStage">
+          <div class="hero-table-disc" id="heroTableDisc">
+            <div class="table-linen-surface"></div>
+            <!-- Circular watermark ring SVG -->
+            <svg class="table-watermark-ring" viewBox="0 0 600 600" aria-hidden="true">
+              <defs>
+                <path id="tableTextPath" d="M 300,300 m -138,0 a 138,138 0 1,1 276,0 a 138,138 0 1,1 -276,0" />
+              </defs>
+              <circle cx="300" cy="300" r="158" fill="none" stroke="rgba(120,96,72,0.18)" stroke-width="1" />
+              <circle cx="300" cy="300" r="120" fill="none" stroke="rgba(120,96,72,0.14)" stroke-width="1" />
+              <text class="watermark-svg-text">
+                <textPath href="#tableTextPath" startOffset="0%">
+                  SEA  ·  FIRE &amp; SMOKE  ·  THE WOK  ·  BY THE SEA  ·  WOK HEI  ·
+                </textPath>
+              </text>
+            </svg>
+
+            <!-- Hand-painted orange brush ring under active front slot -->
+            <div class="active-brush-ring" id="activeBrushRing" aria-hidden="true">
+              <svg viewBox="0 0 260 260" fill="none">
+                <circle cx="130" cy="130" r="108" stroke="#E85A24" stroke-width="14" stroke-opacity="0.72" stroke-dasharray="140 12 90 8 180 14"/>
+                <circle cx="130" cy="130" r="118" stroke="#E85A24" stroke-width="4" stroke-opacity="0.55" stroke-dasharray="45 18 85 12 60 22"/>
+                <circle cx="130" cy="130" r="97" stroke="#F0763C" stroke-width="5" stroke-opacity="0.45" stroke-dasharray="70 15 110 10"/>
+              </svg>
+            </div>
+
+            <div class="hero-dishes-ring" id="heroDishesRing"></div>
+          </div>
+        </div>
+
+        <div class="open-status-pill" id="openStatusPill">
+          <span class="status-dot"></span>
+          <span id="openStatusText">OPEN NOW · UNTIL 23:30</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SET YOUR OWN TABLE -->
+  <section id="set-table" class="set-table-section">
+    <div class="set-table-grid">
+      <!-- Left: Large Round Table -->
+      <div class="builder-table-col">
+        <div class="builder-table-wrap">
+          <div class="builder-table-wood">
+            <div class="builder-table-linen" id="builderTableCanvas">
+              <div class="builder-empty-hint" id="builderEmptyHint">
+                <span>TAP + TO PLACE DISHES ON YOUR TABLE</span>
+              </div>
+              <div class="builder-placed-layer" id="builderPlacedLayer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Tabs + Dish List -->
+      <div class="builder-menu-col">
+        <h2 class="section-heading-crimson">SET YOUR OWN<br/>TABLE</h2>
+        <div class="builder-tabs" id="builderTabs" role="tablist"></div>
+        <div class="builder-dish-list" id="builderDishList"></div>
+      </div>
+
+      <!-- Right: Sticky Ticket -->
+      <div class="builder-ticket-col">
+        <div class="ticket-card" id="builderTicket">
+          <div class="ticket-header">
+            <div class="ticket-header-top">
+              <span class="ticket-item-count" id="ticketItemCount">— 0 ITEMS</span>
+              <button type="button" class="ticket-clear-btn" id="ticketClearBtn">CLEAR TABLE</button>
+            </div>
+            <div class="ticket-title">YOUR TABLE</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-lines" id="ticketLines">
+              <p class="ticket-empty-msg">Tap + beside any dish to build your spread.</p>
+            </div>
+            <div class="ticket-footer">
+              <div class="ticket-total-row">
+                <span class="ticket-total-label">TOTAL</span>
+                <span class="ticket-total-val" id="ticketTotalVal">₹0</span>
+              </div>
+              <button type="button" class="btn-order-booking" id="orderWithBookingBtn">
+                <span>ORDER WITH MY BOOKING</span>
+                <span class="pill-arrow-circle">→</span>
+              </button>
+            </div>
+          </div>
+          <div class="ticket-serrated-edge" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE KITCHEN + 4 COMBO CARDS -->
+  <section id="kitchen" class="kitchen-section">
+    <div class="kitchen-stage">
+      <div class="kitchen-media-wrap">
+        <img src="assets/img/kitchen-hero.png" alt="Live flame at The Wok kitchen station" class="kitchen-bg-img" loading="lazy" />
+        <canvas class="ember-canvas" id="kitchenEmberCanvas" aria-hidden="true"></canvas>
+        <div class="kitchen-scrim"></div>
+      </div>
+
+      <div class="kitchen-content">
+        <div class="kitchen-eyebrow"><span class="eyebrow-line"></span> THE KITCHEN</div>
+        <h2 class="kitchen-headline">
+          CLEAN FLAVOURS, FIERCE FIRE,<br/>
+          <span class="text-yellow">HONEST</span> INGREDIENTS
+        </h2>
+        <p class="kitchen-sub">
+          No clutter, no shortcuts. A seasoned wok, a hot flame, and ingredients that speak for themselves — filmed live on our line.
+        </p>
+        <a href="#menu-book" class="btn-ghost-olive">SEE THE MENU →</a>
+        <div class="kitchen-station-tag">
+          <span>01</span>
+          <span>FULL FLAME · LIVE FROM THE LINE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="combos-grid" id="combosGrid"></div>
+  </section>
+
+  <!-- SECTION 4: DINING AT THE WOK (EXPANDING PHOTO STRIPS) -->
+  <section id="dining-strips" class="dining-section">
+    <div class="section-center-head">
+      <div class="eyebrow-centered"><span></span> FOOD &amp; DRINKS <span></span></div>
+      <h2 class="section-heading-crimson">DINING AT THE WOK</h2>
+      <p class="section-subcopy">A concise kitchen menu: honest plates built around clean ingredients and careful fire.</p>
+    </div>
+
+    <div class="dining-strips-row" id="diningStripsRow"></div>
+  </section>
+
+  <!-- SECTION 5: COCKTAIL REEL (PINNED HORIZONTAL SCROLL + JELLY RIBBON) -->
+  <section id="cocktails" class="cocktail-reel-section">
+    <div class="cocktail-sticky-frame" id="cocktailStickyFrame">
+      <!-- Jelly SVG Ribbon -->
+      <div class="jelly-ribbon-wrap" id="jellyRibbonWrap" aria-hidden="true">
+        <svg class="jelly-svg" id="jellySvg" viewBox="0 0 1600 110" preserveAspectRatio="none">
+          <path id="jellyRibbonBgPath" d="" fill="#4A0A17" />
+          <path id="jellyTextCurve" d="" fill="none" />
+          <text class="jelly-ribbon-text">
+            <textPath id="jellyTextPath" href="#jellyTextCurve" startOffset="0%"></textPath>
+          </text>
+        </svg>
+      </div>
+
+      <div class="cocktail-headline-wrap">
+        <div class="cocktail-typing-line">
+          <span class="typing-word" id="cocktailTypingWord">Wildly</span><span class="typing-cursor">|</span>
+        </div>
+        <div class="cocktail-giant-word">DELICIOUS.</div>
+      </div>
+
+      <div class="cocktail-track-viewport">
+        <div class="cocktail-track" id="cocktailTrack"></div>
+      </div>
+
+      <div class="cocktail-progress-pill">
+        <span>SCROLL →</span>
+        <div class="cocktail-progress-bar">
+          <div class="cocktail-progress-fill" id="cocktailProgressFill"></div>
+        </div>
+        <span id="cocktailProgressCount">01 / 08</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: OFFERS SLIDER -->
+  <section id="offers" class="offers-section">
+    <div class="offers-slider-shell">
+      <button type="button" class="offer-arrow offer-prev" id="offerPrevBtn" aria-label="Previous offer">‹</button>
+      <div class="offers-card-viewport" id="offersViewport">
+        <div class="offers-slides" id="offersSlides"></div>
+      </div>
+      <button type="button" class="offer-arrow offer-next" id="offerNextBtn" aria-label="Next offer">›</button>
+      <div class="offers-dots" id="offersDots"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: THE MENU BOOK (SCROLL-DRIVEN 3D PAGE TURNS) -->
+  <section id="menu-book" class="menu-book-section">
+    <div class="menu-book-sticky" id="menuBookSticky">
+      <div class="section-center-head">
+        <div class="eyebrow-centered"><span></span> THE MENU <span></span></div>
+        <h2 class="section-heading-split">OPEN THE <span class="text-yellow">BOOK</span></h2>
+      </div>
+
+      <div class="book-stage" id="bookStage">
+        <div class="book-watermark-bg" aria-hidden="true">鑊气 点心 烧味</div>
+        <div class="book-3d-wrap" id="book3dWrap">
+          <div class="book-spine" aria-hidden="true"></div>
+          <div class="book-leaves" id="bookLeaves"></div>
+        </div>
+      </div>
+
+      <div class="book-controls-bar">
+        <button type="button" class="book-nav-circle" id="bookPrevBtn" aria-label="Previous chapter">←</button>
+        <div class="book-chips" id="bookChips"></div>
+        <button type="button" class="book-nav-circle" id="bookNextBtn" aria-label="Next chapter">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: FIRE & STEAM SPLIT WIPE -->
+  <section id="fire-steam" class="fire-steam-section">
+    <div class="fs-marquee-bg fs-marquee-top" aria-hidden="true">
+      <div class="fs-marquee-track">
+        <span>FIRE &amp; STEAM ★ WOK HEI ★ DIM SUM ★ FIRE &amp; STEAM ★ WOK HEI ★ DIM SUM ★</span>
+        <span>FIRE &amp; STEAM ★ WOK HEI ★ DIM SUM ★ FIRE &amp; STEAM ★ WOK HEI ★ DIM SUM ★</span>
+      </div>
+    </div>
+
+    <div class="fs-frame" id="fsFrame">
+      <!-- Right layer (Steam) -->
+      <div class="fs-layer fs-layer-steam">
+        <img src="assets/img/station-steam.png" alt="Dim sum steam station" loading="lazy" />
+        <canvas class="steam-canvas" id="steamWispCanvas" aria-hidden="true"></canvas>
+        <div class="fs-layer-tint-steam"></div>
+        <div class="fs-corner-label fs-label-steam">
+          <span class="fs-num">03</span>
+          <span class="fs-big-title">STEAM</span>
+          <span class="fs-sub">BAMBOO, SLOW &amp; SOFT</span>
+        </div>
+      </div>
+
+      <!-- Left layer (Fire) clipped by handle position -->
+      <div class="fs-layer fs-layer-fire" id="fsFireLayer">
+        <img src="assets/img/kitchen-hero.png" alt="400 degree wok fire station" loading="lazy" />
+        <canvas class="ember-canvas" id="fsEmberCanvas" aria-hidden="true"></canvas>
+        <div class="fs-layer-tint-fire"></div>
+        <div class="fs-corner-label fs-label-fire">
+          <span class="fs-num">02</span>
+          <span class="fs-big-title">FIRE</span>
+          <span class="fs-sub">WOK HEI AT 400°</span>
+        </div>
+      </div>
+
+      <!-- Center headline & CTA -->
+      <div class="fs-center-overlay">
+        <h2 class="fs-headline">TWO STATIONS.<br/><span class="text-yellow">ONE KITCHEN.</span></h2>
+        <p>Watch both stations fire up from your table.</p>
+        <a href="#booking" class="btn-sun-cta">BOOK A RESERVATION →</a>
+      </div>
+
+      <!-- Top-right floating 3D seat card -->
+      <div class="fs-3d-card">
+        <span class="fs-3d-kicker">TONIGHT · FROM 6 PM</span>
+        <strong>Pick your seat in 3D</strong>
+        <button type="button" class="btn-explore-venue" id="fsExploreVenueBtn">EXPLORE THE VENUE →</button>
+      </div>
+
+      <!-- Draggable Wipe Handle -->
+      <div class="fs-divider" id="fsDivider" role="slider" aria-label="Compare Fire and Steam stations" aria-valuemin="8" aria-valuemax="92" aria-valuenow="20" tabindex="0">
+        <div class="fs-divider-line"></div>
+        <div class="fs-handle-circle">← →</div>
+      </div>
+    </div>
+
+    <div class="fs-marquee-bg fs-marquee-bottom" aria-hidden="true">
+      <div class="fs-marquee-track fs-marquee-reverse">
+        <span>FLAME MADE TO ORDER · WOK HEI &amp; STEAM · FLAME MADE TO ORDER · WOK HEI &amp; STEAM ·</span>
+        <span>FLAME MADE TO ORDER · WOK HEI &amp; STEAM · FLAME MADE TO ORDER · WOK HEI &amp; STEAM ·</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: EVERY NIGHT HAS A MOOD -->
+  <section id="bar-nights" class="nights-section">
+    <div class="nights-crimson-box">
+      <div class="nights-head">
+        <span class="nights-kicker">AT THE BAR THIS WEEK</span>
+        <h2 class="nights-title">EVERY NIGHT HAS A MOOD.</h2>
+      </div>
+
+      <div class="nights-marquee-viewport" id="nightsViewport">
+        <div class="nights-track" id="nightsTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: BOOK A TABLE (ONE-SCREEN BOOKING + LIVE TICKET) -->
+  <section id="booking" class="booking-section">
+    <div class="booking-card">
+      <!-- Left / Mobile cover panel: Rotating Seat Zone Photo + Live Ticket -->
+      <div class="booking-visual-col">
+        <div class="booking-photo-frame">
+          <img src="assets/img/night-latenight.png" alt="Seat zone preview" id="bookingZoneImg" loading="lazy" />
+          <div class="booking-photo-scrim"></div>
+          <div class="booking-photo-overlay">
+            <span class="booking-kicker">RESERVATIONS · MORJIM BEACH</span>
+            <h2 class="booking-mobile-title">BOOK A TABLE.</h2>
+            <p id="bookingZoneCaption">Sunset Deck · Front-row sand terrace facing the sea.</p>
+          </div>
+        </div>
+
+        <div class="booking-live-ticket" id="bookingLiveTicket">
+          <div class="blt-head">
+            <span>RESERVATION PASS</span>
+            <span class="blt-stamp" id="bookingStamp">DRAFT</span>
+          </div>
+          <div class="blt-grid">
+            <div><small>DATE</small><strong id="tktDate">—</strong></div>
+            <div><small>TIME</small><strong id="tktTime">—</strong></div>
+            <div><small>SEAT ZONE</small><strong id="tktZone">Sunset Deck</strong></div>
+            <div><small>GUESTS</small><strong id="tktGuests">2 Guests</strong></div>
+          </div>
+          <div class="blt-preorder" id="bookingPreorderRow" hidden>
+            <small>TABLE PRE-ORDER</small>
+            <strong id="bookingPreorderSummary"></strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Form -->
+      <form class="booking-form-col" id="bookingForm" novalidate>
+        <div class="booking-form-head">
+          <div>
+            <span class="booking-form-eyebrow">RESERVATIONS</span>
+            <h2 class="booking-desktop-title">BOOK A TABLE.</h2>
+          </div>
+          <button type="button" class="btn-outline-crimson" id="bookingOpen3dBtn">BOOK IN 3D VIEW</button>
+        </div>
+
+        <div class="form-block">
+          <label class="form-label">DATE</label>
+          <div class="chip-row" id="bookingDateChips"></div>
+        </div>
+
+        <div class="form-block">
+          <label class="form-label">TIME</label>
+          <div class="chip-row" id="bookingTimeChips"></div>
+        </div>
+
+        <div class="form-block">
+          <label class="form-label">SEAT ZONE</label>
+          <div class="zone-chip-grid" id="bookingZoneChips"></div>
+        </div>
+
+        <div class="form-row-split">
+          <div class="form-block">
+            <label class="form-label">GUESTS</label>
+            <div class="guest-stepper">
+              <button type="button" id="guestsMinusBtn" aria-label="Decrease guests">−</button>
+              <span id="guestsCountVal">2</span>
+              <button type="button" id="guestsPlusBtn" aria-label="Increase guests">+</button>
+            </div>
+          </div>
+          <div class="form-block">
+            <label class="form-label" for="guestNameInput">NAME</label>
+            <input type="text" id="guestNameInput" placeholder="Your full name" required />
+          </div>
+          <div class="form-block">
+            <label class="form-label" for="guestPhoneInput">PHONE</label>
+            <input type="tel" id="guestPhoneInput" placeholder="+91 98..." required />
+          </div>
+        </div>
+
+        <div class="form-error-msg" id="bookingErrorMsg" role="alert"></div>
+
+        <div class="booking-submit-row">
+          <button type="submit" class="btn-sun-pill btn-submit-booking" id="bookingSubmitBtn">
+            <span>REQUEST MY TABLE</span>
+            <span class="pill-arrow-circle">→</span>
+          </button>
+          <span class="booking-confirm-note" id="bookingConfirmNote"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">THE WOK</div>
+        <p>Chinese kitchen by the sea · 400° wok fire, hand-folded dim sum &amp; coastal cocktails.</p>
+      </div>
+      <div class="footer-meta">
+        <div><strong>ADDRESS</strong><span>14 Cove Promenade, Morjim Beachfront</span></div>
+        <div><strong>HOURS</strong><span>Tue–Thu 17:30–23:30 · Fri 17:30–00:30 · Sat–Sun 12:00–00:30 · Mon Closed</span></div>
+        <div><strong>RESERVATIONS</strong><span>+91 8610462254 · reservations@thewok.example</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DISH DETAIL MODAL (HERO "VIEW THE DISH" + FLYING INGREDIENTS) -->
+  <div class="modal-backdrop" id="dishModal" hidden role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="dish-modal-card">
+      <button type="button" class="modal-close-btn" id="dishModalClose" aria-label="Close dish view">✕</button>
+      <div class="dish-modal-stage">
+        <div class="dish-modal-props" id="dishModalProps" aria-hidden="true"></div>
+        <img src="" alt="" class="dish-modal-plate" id="dishModalImg" />
+      </div>
+      <div class="dish-modal-info">
+        <span class="dish-modal-cat" id="dishModalCat"></span>
+        <h3 class="dish-modal-title" id="dishModalTitle"></h3>
+        <p class="dish-modal-desc" id="dishModalDesc"></p>
+        <div class="dish-modal-tags" id="dishModalTags"></div>
+        <div class="dish-modal-foot">
+          <span class="dish-modal-price" id="dishModalPrice"></span>
+          <button type="button" class="btn-sun-pill" id="dishModalAddBtn">
+            <span>ADD TO MY TABLE</span>
+            <span class="pill-arrow-circle">+</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D VENUE SEAT PICKER MODAL -->
+  <div class="modal-backdrop" id="venue3dModal" hidden role="dialog" aria-modal="true" aria-labelledby="venue3dTitle">
+    <div class="venue3d-card">
+      <button type="button" class="modal-close-btn" id="venue3dClose" aria-label="Close 3D venue view">✕</button>
+      <div class="venue3d-head">
+        <span class="booking-form-eyebrow">INTERACTIVE FLOOR PLAN</span>
+        <h3 id="venue3dTitle">PICK YOUR SEAT IN 3D</h3>
+        <p>Drag to tilt the seafront floor plan, then tap any table to lock it into your reservation.</p>
+      </div>
+      <div class="venue3d-stage" id="venue3dStage">
+        <div class="venue3d-floor" id="venue3dFloor">
+          <div class="floor-ocean-edge">MORJIM SEAFRONT · SUNSET HORIZON</div>
+          <div class="floor-zone-box floor-deck">SUNSET DECK</div>
+          <div class="floor-zone-box floor-bar">COCKTAIL BAR</div>
+          <div class="floor-zone-box floor-terrace">WOK TERRACE</div>
+          <div class="floor-zone-box floor-lounge">RED LOUNGE</div>
+          <div class="venue3d-tables" id="venue3dTables"></div>
+        </div>
+      </div>
+      <div class="venue3d-footer">
+        <div class="venue3d-selected" id="venue3dSelectedLabel">Selected: Sunset Deck · Deck Table 2 (4 seats)</div>
+        <button type="button" class="btn-sun-pill" id="venue3dConfirmBtn">
+          <span>USE THIS SEAT</span>
+          <span class="pill-arrow-circle">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
